@@ -1,11 +1,7 @@
 <!-- template:readme-intro -->
 # yorozu
 
-クリーンアーキテクチャのGoのAPIサーバーを、protoから作るリポジトリです。クローンして、自分のプロジェクトの土台として使えます。
-
-- DBの層、APIの入り口、各層をつなぐコードは、protoから生成します
-- 手で書くのは、主にprotoとusecaseの実装です
-- 見本として、`User` のAPIが入っています
+protoからコードを生成する、GoのAPIサーバーの個人用テンプレートです。
 <!-- /template:readme-intro -->
 
 ## 必要なもの
@@ -72,15 +68,3 @@ TEST_MYSQL_DSN='root:root@tcp(127.0.0.1:3306)/' go test ./...
 ```
 
 DBのマイグレーションをファイルで管理するときは、`make db/diff name=<名前>` で作り、`make db/migrate` で適用します。
-
-## 設定
-
-| 環境変数 | 既定値 | 内容 |
-|---|---|---|
-| `MYSQL_DSN` | `app:app@tcp(127.0.0.1:3306)/app` | サーバーが接続するDB |
-| `SERVER_ADDR` | `127.0.0.1:8080` | サーバーが待ち受けるアドレス |
-
-## 今の制限
-
-- 認証と入力の検証はありません。公開する前に足してください
-- protoで使えない型があります。詳しくは [AGENTS.md](AGENTS.md) の「protoの制約」を見てください
