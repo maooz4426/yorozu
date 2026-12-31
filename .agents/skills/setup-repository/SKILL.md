@@ -40,6 +40,12 @@ git remote add origin <新しいリポジトリのURL>   # URLがあるときだ
 git remote -v
 ```
 
+クローンで付いてきた元のリポジトリのタグを、手元から消す。残すと、自分のリリースの番号と重なる。
+
+```bash
+git tag -l | xargs git tag -d
+```
+
 ## 4. モジュール名と生成器の名前を変える
 
 ```bash
