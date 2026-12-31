@@ -68,3 +68,17 @@ TEST_MYSQL_DSN='root:root@tcp(127.0.0.1:3306)/' go test ./...
 ```
 
 DBのマイグレーションをファイルで管理するときは、`make db/diff name=<名前>` で作り、`make db/migrate` で適用します。
+
+## リリース
+
+`main` で [セマンティックバージョニング](https://semver.org/lang/ja/) のタグを付けてpushすると、GitHubのReleasesにリリースができます。
+
+```bash
+git switch main && git pull
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+- major: 使い方が変わり、前のバージョンから単純には移れない変更
+- minor: 機能の追加
+- patch: バグの修正、ドキュメント、依存の更新
