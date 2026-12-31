@@ -79,6 +79,17 @@ golangci-lint run ./...
 
 `TEST_MYSQL_DSN` がなければ、MySQLにつなぐテストはスキップされる。テストは一時的なDBを作り、終わったら消す。golangci-lintのバージョンは `.github/workflows/ci.yml` に合わせる。
 
+サーバーの設定は、環境変数で変える。
+
+| 環境変数 | 既定値 | 内容 |
+|---|---|---|
+| `MYSQL_DSN` | `app:app@tcp(127.0.0.1:3306)/app` | サーバーが接続するDB |
+| `SERVER_ADDR` | `127.0.0.1:8080` | サーバーが待ち受けるアドレス |
+
+## 今の制限
+
+認証と入力の検証はない。サーバーを公開する前に足す。
+
 ## protoの制約
 
 - `proto/entity`: 主キー（`schema: {pk: true}`）が必須。フィールドに使えるのはスカラー型だけで、`repeated`、enum、message、mapは使えない。`optional` を付けると、カラムがNULLを許す
