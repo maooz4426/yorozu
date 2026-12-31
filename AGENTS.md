@@ -96,3 +96,6 @@ golangci-lint run ./...
 - テストはテーブル駆動で書き、ケース名を `正常: ` か `異常: ` で始める。失敗のメッセージは `got: %v, want: %v` か `err: %v, wantErr: %v` の形にする
 - 生成物のテストは書かない。生成器の側（`cmd/protoc-gen-yorozu/generator`）にテストを書く
 - 生成物はGoやSQLなので、テンプレートには `html/template` ではなく `text/template` を使う
+
+<!-- template:agents-feedback -->
+<!-- /template:agents-feedback -->
