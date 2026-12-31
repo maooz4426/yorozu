@@ -73,12 +73,14 @@ DBのマイグレーションをファイルで管理するときは、`make db/
 
 `main` で [セマンティックバージョニング](https://semver.org/lang/ja/) のタグを付けてpushすると、GitHubのReleasesにリリースができます。
 
+`release` のskillを使うと、変更の内容からバージョンを決め、確認の後にタグを付けてpushします。手で進めるときは、次のようにします。
+
 ```bash
 git switch main && git pull
 git tag v0.1.0
 git push origin v0.1.0
 ```
 
-- major: 使い方が変わり、前のバージョンから単純には移れない変更
+- major: 使い方が変わり、前のバージョンから単純には移れない変更。`0.x.y` の間はminorを上げる
 - minor: 機能の追加
 - patch: バグの修正、ドキュメント、依存の更新
