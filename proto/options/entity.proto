@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package options.entity;
+
+import "google/protobuf/descriptor.proto";
+
+option go_package = "github.com/maooz4426/yorozu/pkg/pb/options";
+
+// messageに付けるオプション
+message Message {
+  repeated Index indexes = 1; // 複合インデックス。1カラムならSchemaのuniqueかindexを使う
+}
+
+message Index {
+  repeated string columns = 1; // カラム名(例: ["name", "email"])
+  bool unique = 2;
+}
+
+// fieldに付けるオプション
+message Field {
+  Schema schema = 1;
+}
+
+// DBのカラムの定義
+message Schema {
+  bool pk = 1; // 複数のfieldに付けると、定義順の複合PKになる
+  string type = 2; // MySQLの型を上書きする(例: CHAR(36))
+  bool unique = 3;
+  bool index = 4;
+}
+
+extend google.protobuf.MessageOptions {
+  Message message = 50001;
+}
+
+extend google.protobuf.FieldOptions {
+  Field field = 50001;
+}

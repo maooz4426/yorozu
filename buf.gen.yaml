@@ -1,0 +1,15 @@
+version: v2
+inputs:
+  - directory: .
+plugins:
+  - local: ["go", "tool", "protoc-gen-go"]
+    out: .
+    opt: module=github.com/maooz4426/yorozu
+    exclude_types: ["entity.**"]
+  - local: ["go", "tool", "protoc-gen-connect-go"]
+    out: .
+    opt: module=github.com/maooz4426/yorozu
+    exclude_types: ["entity.**"]
+  - local: ["go", "tool", "protoc-gen-yorozu"]
+    out: .
+    strategy: all # internal/diは、全protoの分を1つのファイルに書くため

@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+
+# エディタ
+.idea/
+.vscode/
+*.swp
+*~
+
+# Goのビルド成果物
+/protoc-gen-yorozu
+*.exe
+*.test
+
+# テストのカバレッジ
+coverage.out
+*.coverprofile
+
+# 環境変数
+.env
+.env.*
+
+# make genが作る、生成したファイルの一覧
+/tmp/

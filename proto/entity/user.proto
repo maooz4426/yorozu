@@ -1,0 +1,22 @@
+syntax = "proto3";
+ 
+package entity;
+ 
+import "options/entity.proto";
+
+option go_package = "out/entity";
+
+message User{
+  // ユーザーID
+  string id = 1 [(options.entity.field) = {
+    schema: {pk: true, type: "CHAR(36)"}
+  }];
+  // 名前
+  string name = 2 [(options.entity.field) = {
+    schema: {type: "VARCHAR(100)"}
+  }];
+  // メールアドレス
+  string email = 3 [(options.entity.field) = {
+    schema: {unique: true}
+  }];
+}

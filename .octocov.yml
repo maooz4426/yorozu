@@ -1,0 +1,30 @@
+coverage:
+  paths:
+    - coverage.out
+  # 自動生成したコードはカバレッジに含めない
+  exclude:
+    - "**/*.gen.go"
+    - "**/*.pb.go"
+    - "**/*.connect.go"
+codeToTestRatio:
+  code:
+    - "**/*.go"
+    - "!**/*_test.go"
+    - "!**/*.gen.go"
+    - "!**/*.pb.go"
+    - "!**/*.connect.go"
+  test:
+    - "**/*_test.go"
+testExecutionTime:
+  if: true
+comment:
+  if: is_pull_request
+  updatePrevious: true
+summary:
+  if: true
+report:
+  datastores:
+    - artifact://${GITHUB_REPOSITORY}
+diff:
+  datastores:
+    - artifact://${GITHUB_REPOSITORY}

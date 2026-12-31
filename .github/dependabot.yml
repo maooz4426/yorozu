@@ -1,0 +1,32 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # 生成物にprotobufのバージョンが入り、make genが必要になるので、別のPRに分ける。
+      # bufを上げると、protobufも上がることがある
+      protobuf:
+        patterns:
+          - google.golang.org/protobuf
+          - github.com/bufbuild/buf
+      go:
+        patterns: ["*"]
+        exclude-patterns:
+          - google.golang.org/protobuf
+          - github.com/bufbuild/buf
+        update-types: [minor, patch]
+    commit-message:
+      prefix: chore
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    commit-message:
+      prefix: ci

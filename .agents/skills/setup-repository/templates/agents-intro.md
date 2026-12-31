@@ -1,0 +1,3 @@
+{{summary}}
+
+entityのprotoからDBの層を、APIのprotoからusecaseのinterfaceとconnectのhandlerを生成する。人が書くのは、protoとusecaseの実装が中心になる。
