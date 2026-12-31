@@ -1,10 +1,7 @@
 <!-- template:readme-intro -->
 # yorozu
 
-protoの生成を利用した個人用GoのAPIサーバー。
-
-個人用テンプレートとして利用する。
-
+protoからコードを生成する、GoのAPIサーバーの個人用テンプレートです。
 <!-- /template:readme-intro -->
 
 ## 必要なもの
